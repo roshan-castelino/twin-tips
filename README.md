@@ -6,7 +6,9 @@ Built by team Zenith RTOS for Hardware Hackathon 4.0, problem statement 10 (PS10
 
 > **Status: working prototype, not yet accurate enough for automatic testing.** The machine moves, calibrates and measures, but the probes can land off their pads. For now, reliable measurements need the probes placed by hand. See [Known problems](#known-problems).
 
-![TwinTips, side view](photos/1_side_view.jpeg)
+<p align="center">
+  <img src="photos/1_side_view.jpeg" width="600" alt="TwinTips prototype">
+</p>
 
 **[Watch the demo (1 min)](https://youtu.be/uctgtsE0-f4)** · **[Project page with 3D models](https://twin-tips.github.io)** · **[Build and user guide](docs/user_guide.md)**
 

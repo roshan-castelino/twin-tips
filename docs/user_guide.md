@@ -92,7 +92,9 @@ All motors, the servo and the probes plug into the control PCB. The silkscreen n
 - Step-by-step soldering and wiring: [`hardware/control_pcb/README.md`](../hardware/control_pcb/README.md).
   Schematic: [`hardware/control_pcb/schematic.pdf`](../hardware/control_pcb/schematic.pdf).
 
-![Wiring to the control PCB](../photos/3_wiring.jpg)
+<p align="center">
+  <img src="../photos/3_wiring.jpeg" width="500" alt="Wiring to the control PCB">
+</p>
 
 ## PCB design files
 
@@ -313,12 +315,22 @@ The exported chat is in [`docs/firmgen/`](firmgen/).
 
 ## Photos and videos
 
-| | |
-|---|---|
-| ![Side view of the machine](../photos/1_side_view.jpeg) | ![Top view](../photos/2_top_view.jpeg) |
-| ![Board under test on the turntable](../photos/4_board_on_turntable.jpg) | ![Probes on the pads](../photos/5_probes_on_pads.jpg) |
+<p align="center">
+  <img src="../photos/1_side_view.jpeg" width="54%" alt="The machine seen from the side">
+  <img src="../photos/2_top_view.jpeg" width="43.6%" alt="The machine seen from the top">
+  <br><em>The machine from the side (left) and from the top (right)</em>
+</p>
 
-![Team Zenith RTOS: Lucky Belel, Roshan Castelino, Sunit Dighe, Soham Aney](../photos/team.jpg)
+<p align="center">
+  <img src="../photos/4_board_on_turntable.jpg" width="48.2%" alt="Board under test on the turntable">
+  <img src="../photos/5_probes_on_pads.jpg" width="49.5%" alt="Probes over the board under test">
+  <br><em>Board under test on the turntable (left) and the probes over it (right)</em>
+</p>
+
+<p align="center">
+  <img src="../photos/team.jpg" width="600" alt="Team Zenith RTOS">
+  <br><em>Team Zenith RTOS: Lucky Belel, Roshan Castelino, Sunit Dighe, Soham Aney</em>
+</p>
 
 **Demo video:** [YouTube](https://youtu.be/uctgtsE0-f4), or the same file in the repo:
 [`videos/TwinTips_demo.mp4`](../videos/TwinTips_demo.mp4) (1 min 2 s): first motion test, calibration, picking two
