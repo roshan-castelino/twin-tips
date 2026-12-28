@@ -104,9 +104,9 @@ The probe circuit is only a 2.35 kΩ pull-up into ADC0: the voltage at the tip t
       alt: 'Schematic of the control board',
       caption: 'Schematic, drawn in KiCad. Click to open it full size.',
       links: [
-        ['schematic PDF', 'https://github.com/roshan-castelino/Hardware_Hackathon4.0_-Twintips-/blob/main/hardware/control_pcb/schematic.pdf'],
-        ['KiCad project', 'https://github.com/roshan-castelino/Hardware_Hackathon4.0_-Twintips-/tree/main/hardware/control_pcb'],
-        ['Gerbers and netlist', 'https://github.com/roshan-castelino/Hardware_Hackathon4.0_-Twintips-/blob/main/hardware/control_pcb/ps10_control_gerbers.zip'],
+        ['schematic PDF', 'https://github.com/roshan-castelino/TwinTips/blob/main/hardware/control_pcb/schematic.pdf'],
+        ['KiCad project', 'https://github.com/roshan-castelino/TwinTips/tree/main/hardware/control_pcb'],
+        ['Gerbers and netlist', 'https://github.com/roshan-castelino/TwinTips/blob/main/hardware/control_pcb/ps10_control_gerbers.zip'],
       ],
     },
 
@@ -122,8 +122,8 @@ The probe circuit is only a 2.35 kΩ pull-up into ADC0: the voltage at the tip t
       linksLabel: 'CAD',
       links: [
         ['Onshape', 'https://cad.onshape.com/documents/8d044b2278354db3db060a51/w/5ee12ab7153106cd81131b3d/e/d1b36864c8f16dac78d5330d'],
-        ['STEP files', 'https://github.com/roshan-castelino/Hardware_Hackathon4.0_-Twintips-/tree/main/hardware/cad/step'],
-        ['laser-cut and print files', 'https://github.com/roshan-castelino/Hardware_Hackathon4.0_-Twintips-/tree/main/hardware/cad'],
+        ['STEP files', 'https://github.com/roshan-castelino/TwinTips/tree/main/hardware/cad/step'],
+        ['laser-cut and print files', 'https://github.com/roshan-castelino/TwinTips/tree/main/hardware/cad'],
       ],
     },
 
