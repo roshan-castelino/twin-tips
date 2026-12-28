@@ -16,7 +16,7 @@ off. Every other motor stays off. Moves use the main firmware's speeds and stay 
 **Calibration (after `main` is flashed):** double-click `calibrate.cmd`. Arrow keys move the chosen motor (1 table,
 2 arm, 3 outer probe, 4 inner probe, 5 lift) and every position is shown live. `H` homes, `Z` sets the table / arm
 origin where it is (0 deg) or a probe to the distance you measured, `T` stores the lift touch height, `S` saves
-(on the board, plus a copy on the laptop in `tests/calibration.json`; `L` loads that copy back onto the board).
+(on the board, plus a copy on the laptop in `tests/scripts/calibration.json`; `L` loads that copy back onto the board).
 Before power-off press `P` (or **Park** in the web app): table and arm go back to exactly 0 deg and the motors switch off.
 Next power-on, `H` (or **Home**) is all it needs: no `1 Z` / `2 Z`, as long as nobody turns the table or arm by hand meanwhile.
 Lift range: `6` moves the servo pulse directly; at the lowest point press `B`, at the highest `U`, so `LIFT 0` and
@@ -27,17 +27,22 @@ Close the web app's connection first: one program per port.
 
 ```
 tests/
-  test.cmd        double-click (menu), or: test.cmd table | swing | probe1 | probe2 | lift | pins | main
-  setup.cmd       only checks / installs the build tools
-  test.ps1        what test.cmd runs: set up, build, flash, show the board's messages
-  setup.ps1       Pico SDK 2.3.1 + TinyUSB, Arm GCC 14.2, picotool, CMake, Ninja
-  motors/         motor_test.c (one source, TEST_MOTOR picks the motor) and its CMakeLists.txt
-  uf2/            ready-made test files, if you'd rather copy them by hand
+  test.cmd              double-click (menu), or: test.cmd table | swing | probe1 | probe2 | lift | pins | main
+  calibrate.cmd         double-click: the calibration tool
+  motors/               motor_test.c (one source, TEST_MOTOR picks the motor) and its CMakeLists.txt
+  uf2/                  ready-made test files, if you'd rather copy them by hand
+  scripts/
+    test.ps1            what test.cmd runs: set up, build, flash, show the board's messages
+    setup.cmd           only checks / installs the build tools
+    setup.ps1           Pico SDK 2.3.1 + TinyUSB, Arm GCC 14.2, picotool, CMake, Ninja
+    calibrate.py        what calibrate.cmd runs
+    protocol_check.py   checks the firmware's replies against docs/firmware_spec.md
+    calibration.json    the laptop copy of the last saved calibration
 ```
 
 ## Once: the build tools
 
-Double-click **`tests\setup.cmd`**. Each line should end `[ok]`:
+Double-click **`tests\scripts\setup.cmd`**. Each line should end `[ok]`:
 ```
   [ok] CMake + Ninja
   [ok] Pico SDK 2.3.1

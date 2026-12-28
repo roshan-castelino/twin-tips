@@ -1,6 +1,6 @@
 # PS10 tester firmware: specification
 
-What the Glyph RP2040 firmware must do. The web app (`host/`), `tests/calibrate.py` and `firmware/tools/host.py`
+What the Glyph RP2040 firmware must do. The web app (`host/`), `tests/scripts/calibrate.py` and `firmware/tools/host.py`
 talk to it over USB serial, so the command protocol below must be matched exactly.
 
 ## Platform and build
@@ -95,7 +95,7 @@ Features from the 64 samples, in this order: mean V, std, min, max, drift (mean 
 quarter), log10(R), where R = 2350·V/(3.3 − V), 1e7 if V ≥ 3.2995, clipped to 0.1..1e7 Ω.
 
 MLP 6-12-4: x = (f − mean)/std, hidden ReLU, softmax. Classes CONNECTED, OPEN, RESISTIVE, BAD_CONTACT.
-A new model can be uploaded over USB (stage 162 numbers: mean, std, W1, b1, W2, b2; then USE id; all must be
+A new model can be uploaded over USB (stage 148 numbers: mean, std, W1, b1, W2, b2; then USE id; all must be
 staged and every std > 0, otherwise keep the old one). BUILTIN goes back to the compiled-in weights.
 
 Touch rule for one pair: lower to `lift_touch − lift_press − extra`, wait, measure, classify. Accept if confidence

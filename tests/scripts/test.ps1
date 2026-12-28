@@ -36,7 +36,7 @@ $Target = $Tests[$Test][0]
 # ---- build
 $Fw = "$Root\firmware"
 if ($Test -eq 'main') { $Src = $Fw; $Build = "$Fw\build"; $Uf2 = "$Build\ps10_tester.uf2" }
-else { $Src = "$PSScriptRoot\motors"; $Build = "$PSScriptRoot\build"; $Uf2 = "$PSScriptRoot\uf2\$Target.uf2" }
+else { $Here = Split-Path $PSScriptRoot; $Src = "$Here\motors"; $Build = "$Here\build"; $Uf2 = "$Here\uf2\$Target.uf2" }
 Write-Host "`nBuilding $Target"
 Run cmake -S $Src -B $Build -G Ninja "-Dpicotool_DIR=$PicotoolDir" --log-level=WARNING
 Run cmake --build $Build --target $Target

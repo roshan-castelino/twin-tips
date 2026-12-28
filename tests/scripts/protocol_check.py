@@ -1,14 +1,14 @@
 """Check a firmware on the real board against docs/firmware_spec.md: every command, reply format and the kinematics.
 
-    .venv\\Scripts\\python tests\\protocol_check.py            replies only, nothing moves
-    .venv\\Scripts\\python tests\\protocol_check.py --motion   also homes (HOME HERE), moves to two pad pairs and parks
+    .venv\\Scripts\\python tests\\scripts\\protocol_check.py    replies only, nothing moves
+    .venv\\Scripts\\python tests\\scripts\\protocol_check.py --motion   also homes (HOME HERE), moves to two pad pairs and parks
 
 Settings are read first and written back at the end, so a calibration on the board is kept (nothing is SAVEd).
 """
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, '..', 'firmware', 'sim')]
+sys.path[:0] = [HERE, os.path.join(HERE, '..', '..', 'firmware', 'sim')]
 from calibrate import Link, find_port   # noqa: E402
 import fw                               # noqa: E402  (the simulator's copy of the kinematics)
 

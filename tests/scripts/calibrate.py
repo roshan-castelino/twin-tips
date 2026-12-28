@@ -1,6 +1,6 @@
 """PS10 calibration: move each motor from the keyboard, see every position live, set the origins.
 
-Double-click tests\\calibrate.cmd, or:  .venv\\Scripts\\python tests\\calibrate.py [COM5]
+Double-click tests\\calibrate.cmd, or:  .venv\\Scripts\\python tests\\scripts\\calibrate.py [COM5]
 Needs the main tester firmware (tests\\test.cmd, choice 7) and the web app disconnected (one program per port).
 
 The steppers have no sensors: the machine knows a position only from the steps it made. So move them here, not by
@@ -25,7 +25,7 @@ SAVED = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calibration.js
 LIFT_DEG_10MM = 10 / (3.14159265 * 1.5 * 20 / 360)    # servo degrees for 10 mm of lift (config.h LIFT_MM_PER_DEG)
 KEYS = ('1-6 choose a motor    <- -> small step    up/down big step    (right / up = + : anticlockwise, outward, up)\n'
         'Z set this as the origin    T lift: tips just touch here    H home    G probe gap (ruler)    P park (before power-off)    S save    R motors off    Q quit\n'
-        'C type any command (e.g. JOG 2 -400, SET dir_probe1 -1, GET)    L load the laptop copy (tests\\calibration.json) onto the board\n'
+        'C type any command (e.g. JOG 2 -400, SET dir_probe1 -1, GET)    L load the laptop copy (tests\\scripts\\calibration.json) onto the board\n'
         'Lift range (motor 6): move to the lowest point, B = bottom (LIFT 0); to the highest, U = top (LIFT 10)')
 
 
@@ -170,12 +170,12 @@ class Calibrator:
             vals = self.t.send('GET')['settings']
             with open(SAVED, 'w') as f:
                 json.dump({'saved': datetime.now().isoformat(timespec='seconds'), 'settings': vals}, f, indent=1)
-            self.msg = ('Saved on the board and on the laptop (tests\\calibration.json):\n    ' +
+            self.msg = ('Saved on the board and on the laptop (tests\\scripts\\calibration.json):\n    ' +
                         '\n    '.join(f'{k:<18} {v:g}' for k, v in vals.items()) +
                         '\n  Table/arm origins are not stored: redo H, 1 Z, 2 Z after every power-on.')
         elif k in 'lL':
             if not os.path.exists(SAVED):
-                self.msg = 'No laptop copy yet: press S once to make tests\\calibration.json.'
+                self.msg = 'No laptop copy yet: press S once to make tests\\scripts\\calibration.json.'
                 return
             d = json.load(open(SAVED))
             for name, v in d['settings'].items():

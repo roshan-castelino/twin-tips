@@ -1,11 +1,11 @@
 # Makes sure everything needed to build for the Glyph RP2040 is on this PC, and installs what is missing:
 #   Pico SDK 2.3.1 (+ TinyUSB), Arm GCC 14.2, picotool 2.3.1   in %USERPROFILE%\.pico-sdk  (same place as the VS Code Pico extension)
 #   CMake + Ninja                                               in the project's .venv (Python)
-# Run on its own (tests\setup.cmd) or let test.ps1 run it. Safe to run again: it only fetches what is missing.
+# Run on its own (tests\scripts\setup.cmd) or let test.ps1 run it. Safe to run again: it only fetches what is missing.
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'                     # Invoke-WebRequest is very slow with the progress bar
 
-$Root = Split-Path $PSScriptRoot
+$Root = Split-Path (Split-Path $PSScriptRoot)      # the repo (this file is in tests\scripts)
 $Pico = Join-Path $env:USERPROFILE '.pico-sdk'
 $SdkVer = '2.3.1'
 $Sdk = "$Pico\sdk\$SdkVer"

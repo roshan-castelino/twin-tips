@@ -2,6 +2,7 @@
 .venv/
 __pycache__/
 *.pyc
+.vscode/
 
 # firmware build output (prebuilt motor-test UF2s in tests/uf2/ are kept)
 build/
@@ -26,3 +27,4 @@ hardware/cad/dry.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
