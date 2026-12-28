@@ -919,7 +919,6 @@ TwinTips/
 +-- tests/                    one-motor test firmware, build-and-flash scripts,
 |                             calibrate.py (live keyboard calibration)
 +-- docs/                     project website (GitHub Pages), firmware_spec.md,
-|   |                         firmgen/ (FirmGen chat export, task-list screenshots)
 |   +-- report/               this document (LaTeX source and PDF)
 |   +-- presentation/         pitch deck (PPTX and PDF)
 +-- photos/  videos/          prototype photos, team photo, demo clips
@@ -994,7 +993,7 @@ Training time (simulate + train + test + export) & About 15\,s on a laptop \\ \h
 The error profile matters more than the accuracy figure. No connection or partial short was ever called OPEN, so the classifier never hid a short. The only mistakes were bad contacts read as OPEN. On a continuity pair these give a FAIL that a re-run clears. Every touch the model was confident about was right, so the retry rule in Section~\ref{sec:decide} accepts confident answers and spends extra touches only where they are needed. These numbers come from simulation. The real-touch retraining described in Section~\ref{sec:mlp} produces the figure to trust once enough labelled real touches exist.
 
 \subsection{Hardware Bring-Up}
-Each actuator is checked alone with a dedicated test firmware (\code{tests/}): table $\pm90^\circ$, swing $\pm10^\circ$, each rack $\pm15$\,mm, and the lift's full range. A pin-finder build identifies every GPIO on the bench. A keyboard calibration tool (\code{tests/calibrate.py}) then sets directions, home positions, lift end points and the touch height, and stores them on the board and on the laptop.
+Each actuator is checked alone with a dedicated test firmware (\code{tests/}): table $\pm90^\circ$, swing $\pm10^\circ$, each rack $\pm15$\,mm, and the lift's full range. A pin-finder build identifies every GPIO on the bench. A keyboard calibration tool (\code{tests/scripts/calibrate.py}) then sets directions, home positions, lift end points and the touch height, and stores them on the board and on the laptop.
 
 \begin{table}[H]
 \centering\small

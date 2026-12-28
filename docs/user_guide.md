@@ -311,7 +311,6 @@ on the real board against it, command by command.
 The firmware was planned in **FirmGen** (CraftifAI) from the specification
 [`docs/firmware_spec.md`](firmware_spec.md), which gives FirmGen the pins, machine constants, calibration layout,
 measurement method, MLP layout and the exact USB command protocol that the web app expects.
-The exported chat is in [`docs/firmgen/`](firmgen/).
 
 ## Photos and videos
 

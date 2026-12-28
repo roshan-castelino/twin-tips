@@ -99,9 +99,20 @@ To build the machine, flash it or test a board, follow the [build and user guide
 
 The [technical report](docs/report/TwinTips_report.pdf) was written for the hackathon. Its hardware test tables were not filled in.
 
+## Use of AI tools
+
+The firmware was planned in FirmGen (CraftifAI). We also used Claude to:
+- check the PCB layout and the CAD model we designed
+- help build the web app used for testing
+- help edit our code
+- edit this README and the user guide
+
+
 ## Contributors
 
-- [Roshan Castelino](https://github.com/roshan-castelino)
-- [Lucky Belel](https://github.com/belellucky-15)
-- [Sunit Dighe](https://github.com/ssdunit)
-- [Soham Aney](https://github.com/sohshri796-cell)
+| Name | Contribution |
+| --- | --- |
+| [Roshan Castelino](https://github.com/roshan-castelino) | PCB design, CAD design, electronic system design, hardware build |
+| [Lucky Belel](https://github.com/belellucky-15) | Electronic design, control system, hardware build |
+| [Sunit Dighe](https://github.com/ssdunit) | Embedded programming, hardware implementation, ML model design, web app for testing |
+| [Soham Aney](https://github.com/sohshri796-cell) | CAD design, embedded programming, hardware implementation, control system |

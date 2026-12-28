@@ -75,7 +75,7 @@ float servo_get_us(void) { return g_us; }
 
 void servo_raw(float us) { servo_set_us(us); g_lift = -1; }   // calibration: the lift height is unknown until the next LIFT
 
-// 0 mm = servo_us_at_0 (bottom), 10 mm = the top: both found with tests/calibrate.py (B and U). Ramps, never jumps.
+// 0 mm = servo_us_at_0 (bottom), 10 mm = the top: both found with tests/scripts/calibrate.py (B and U). Ramps, never jumps.
 void lift_set(float mm) {
     if (mm < 0) mm = 0;
     if (mm > LIFT_MAX_MM) mm = LIFT_MAX_MM;

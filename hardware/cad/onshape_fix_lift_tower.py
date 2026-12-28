@@ -6,7 +6,7 @@ Features added, at the end of the feature list:
   2. 'Side wall corner'   : fillet r3 on its new outer vertical edge (x 14.2, y -11.7), same as the other guide corners.
   3. 'Base screw hole through' : extrude REMOVE, 2.7 mm hole at (10.1, 34), z 0..32 (it used to stop 4 mm in).
   4. 'Far post base hole 8 mm' : extrude REMOVE, 2.7 mm hole at (10.1, 62), z 0..8. Not through: deeper runs into the far servo screw holes.
-If a feature fails, it is reported; delete it in Onshape and tell Claude."""
+If a feature fails, it is reported; delete it in Onshape."""
 import sys, json, base64, re, time, urllib.request, urllib.error
 DRY = '--dry' in sys.argv; args = [a for a in sys.argv[1:] if a != '--dry']
 m = re.search(r'documents/(\w+)/w/(\w+)/e/(\w+)', args[-1]); assert m, 'give the URL of the Lift tower Part Studio tab'
